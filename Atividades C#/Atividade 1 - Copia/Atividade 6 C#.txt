@@ -1,0 +1,33 @@
+using System;
+
+public class HelloWorld
+{
+    public static void Main(string[] args)
+    {
+        float saldo;
+        string resposta;
+        
+        Console.WriteLine ("Digite o seu saldo");
+        saldo = Convert.ToSingle(Console.ReadLine());
+        Console.WriteLine ("Digite 1 para consulta saldo ou digite 2 para fazer deposito");
+        resposta = Console.ReadLine();
+        
+        if (resposta == "1")
+        {
+            Console.WriteLine ($"O seu saldo é {saldo}");
+        }
+        
+        else 
+        {
+            float deposito, total;
+            
+            Console.WriteLine ("Digite o valor do deposito:");
+            deposito = Convert.ToSingle(Console.ReadLine());
+            total = saldo + deposito;
+            
+            Console.WriteLine ($"O total com o deposito e {total}:");
+            
+        }
+        
+    }
+}

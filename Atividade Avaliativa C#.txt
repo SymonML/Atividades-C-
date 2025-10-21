@@ -1,0 +1,189 @@
+Atividade Avaliativa em Sala 
+
+
+using System;
+using System.Collections.Generic;
+using System.Linq;
+
+public class Contato
+{
+    public string Nome { get; set; }
+    public string Telefone { get; set; }
+    public string Email { get; set; }
+
+    public Contato(string nome, string telefone, string email)
+    {
+        Nome = nome;
+        Telefone = telefone;
+        Email = email;
+    }
+}
+
+class Program
+{
+    static void Main()
+    {
+        List<Contato> contatos = new List<Contato>();
+
+        while (true)
+        {
+            Console.WriteLine("\nEscolha uma das opções:");
+            Console.WriteLine("[1] Adicionar contato");
+            Console.WriteLine("[2] Exibir contatos da lista");
+            Console.WriteLine("[3] Remover contato da lista");
+            Console.WriteLine("[4] Buscar contato na lista");
+            Console.WriteLine("[5] Sair");
+
+            string opcao = Console.ReadLine();
+
+            switch (opcao)
+            {
+                case "1":
+                    Console.Write("Digite o nome do contato: ");
+                    string nome = Console.ReadLine();
+
+                    Console.Write("Digite o telefone do contato: ");
+                    string telefone = Console.ReadLine();
+
+                    Console.Write("Digite o e-mail do contato: ");
+                    string email = Console.ReadLine();
+
+                    contatos.Add(new Contato(nome, telefone, email));
+                    Console.WriteLine("Contato adicionado com sucesso!");
+                    break;
+
+                case "2":
+                    Console.WriteLine("Lista de contatos:");
+                    if (contatos.Count == 0)
+                    {
+                        Console.WriteLine("Nenhum contato cadastrado.");
+                    }
+                    else
+                    {
+                        foreach (Contato contato in contatos)
+                        {
+                            Console.WriteLine($"Nome: {contato.Nome}, Telefone: {contato.Telefone}, Email: {contato.Email}");
+                        }
+                    }
+                    break;
+
+                case "3":
+                    Console.Write("Digite o nome do contato que deseja remover: ");
+                    string nomeRemover = Console.ReadLine();
+                    var contatoRemover = contatos.FirstOrDefault(c => c.Nome.Equals(nomeRemover, StringComparison.OrdinalIgnoreCase));
+
+                    if (contatoRemover != null)
+                    {
+                        contatos.Remove(contatoRemover);
+                        Console.WriteLine($"Contato {nomeRemover} removido com sucesso.");
+                    }
+                    else
+                    {
+                        Console.WriteLine("Contato não encontrado.");
+                    }
+                    break;
+
+                case "4":
+                    Console.Write("Pesquisar por (Nome/Telefone/Email): ");
+                    string tipoPesquisa = Console.ReadLine().ToLower();
+
+                    Console.Write("Digite o valor para busca: ");
+                    string valorPesquisa = Console.ReadLine();
+
+                    List<Contato> resultadoPesquisa = new List<Contato>();
+
+                    if (tipoPesquisa == "nome")
+                        resultadoPesquisa = contatos.Where(c => c.Nome.ToLower().Contains(valorPesquisa.ToLower())).ToList();
+                    else if (tipoPesquisa == "telefone")
+                        resultadoPesquisa = contatos.Where(c => c.Telefone == valorPesquisa).ToList();
+                    else if (tipoPesquisa == "email")
+                        resultadoPesquisa = contatos.Where(c => c.Email.ToLower() == valorPesquisa.ToLower()).ToList();
+                    else
+                    {
+                        Console.WriteLine("Opção de pesquisa inválida.");
+                        break;
+                    }
+
+                    if (resultadoPesquisa.Any())
+                    {
+                        foreach (var contato in resultadoPesquisa)
+                        {
+                            Console.WriteLine($"Nome: {contato.Nome}, Telefone: {contato.Telefone}, Email: {contato.Email}");
+                        }
+                    }
+                    else
+                    {
+                        Console.WriteLine("Nenhum contato encontrado.");
+                    }
+                    break;
+
+                case "5":
+                    Console.WriteLine("Saindo...");
+                    return;
+
+                default:
+                    Console.WriteLine("Opção inválida! Tente novamente.");
+                    break;
+            }
+        }
+    }
+}
+
+
+ATIVIDADE LISTA 1 
+
+using System;
+using System.Collections.Generic;
+using System.Linq;
+
+public class Pessoa
+{
+    public string Nome { get; set; }
+
+    public Pessoa(string nome)
+    {
+        Nome = nome;
+    }
+}
+
+class Programa
+{
+    static void Main()
+    {
+        List<Pessoa> pessoas = new List<Pessoa>();
+        
+        while(true)
+        {
+            for(int i = 0; i < 5; i++)
+            {
+                Console.WriteLine($"Digite o {i + 1}° nome:");
+                string nomeDigitado = Console.ReadLine();
+                pessoas.Add(new Pessoa(nomeDigitado));
+            }
+            
+            Console.WriteLine("\nNome Digitados: ");
+            foreach (Pessoa pessoa in pessoas)
+            {
+               Console.WriteLine($"{pessoa.Nome}");
+               
+            }
+            break;
+        }
+        
+        Console.WriteLine("\nDigite o nome no qual quer pesquisar: ");
+        string pesquisa = Console.ReadLine().ToLower();
+        var resultadoNome = pessoas.Where(pss => pss.Nome.ToLower().Contains(pesquisa.ToLower()));
+        
+        if(resultadoNome.Any())
+        {
+            foreach(var pessoa in resultadoNome)
+            {
+                Console.WriteLine($"Nome {pessoa.Nome} encontrado!");
+            }
+        }
+        else
+        {
+            Console.WriteLine("Usuário adicionado não encontrado!");
+        }
+    }
+}
